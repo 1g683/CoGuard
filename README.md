@@ -27,11 +27,11 @@ We evaluate on the Culver City test split of [OPV2V](https://mobility-lab.seas.u
 | [Model weights (model.rar)](https://drive.google.com/file/d/1PaI_9sW90AKUvAEEbPtEG-KVLf5eyoCN/view?usp=drive_link) | Pretrained weights for F-Cooper, AttFuse, V2X-ViT, and CoBEVT |
 | [GPS perturbations (attacked_pose.rar)](https://drive.google.com/file/d/1Li8EC6OzAVjHbTFpDv103ALqexLLzXGN/view?usp=drive_link) | Precomputed perturbations for the 550 test frames, grouped by attack method |
 
-Pass the checkpoint file to `--model` and the selected method’s `attacked_pose/` directory to `--attacked_pose_path`. Each such directory contains `0.npy` through `549.npy`. The directory names used in our experiments are `RBA-VoxelNet`, `SOK-VoxelNet` (PAA in the paper), `IFSGM-VoxelNet` (I-FGSM), `PGD-VoxelNet`, and `AdvGPS-VoxelNet`.
+Set `--model` to the path of the weights file (`.pth`) for your chosen model and `--attacked_pose_path` to the selected attack’s `attacked_pose/` directory. The directory names used in our experiments are `RBA-VoxelNet`, `SOK-VoxelNet` (PAA in the paper), `IFSGM-VoxelNet` (I-FGSM), `PGD-VoxelNet`, and `AdvGPS-VoxelNet`.
 
 ## Evaluate CoGuard
 
-For example, to evaluate F-Cooper under PGD, set the paths to your extracted files. The command below assumes the checkpoint is under `model/` and the five attack directories are under `perturbations/`.
+For example, to evaluate F-Cooper under PGD, set the paths to your extracted files. The command below assumes the model weights are under `model/` and the five attack directories are under `perturbations/`.
 
 ```bash
 python opencood/tools/defense/run_defense.py \
